@@ -28,10 +28,10 @@ void Visa_Gold(int pass) {
 	my_card.name = "Visa Gold";
 	my_card.number = '4' + card_generator();
 	my_card.password = encrypt_pin(pass);
-	my_card.balance_RUB=0;
-	my_card.balance_USD=0;
-	my_card.balance_EURO=0;
-	my_card.percent =1.05;
+	my_card.balance_RUB = 0;
+	my_card.balance_USD = 0;
+	my_card.balance_EURO = 0;
+	my_card.percent = 1.05;
 	my_card.limit = 1000000;
 }
 
@@ -58,7 +58,7 @@ void MasterCard_Standart(int pass) {
 	my_card.percent = 2;
 	my_card.limit = 1000000;
 }
-void MasterCard_Gold(int pass) { 
+void MasterCard_Gold(int pass) {
 
 	my_card.name = "MasterCard Standart";
 	my_card.number = '5' + card_generator();
@@ -70,7 +70,7 @@ void MasterCard_Gold(int pass) {
 	my_card.limit = 1000000;
 }
 
-void MasterCard_Platinum(int pass) { 
+void MasterCard_Platinum(int pass) {
 
 	my_card.name = "MasterCard Platinum";
 	my_card.number = '5' + card_generator();

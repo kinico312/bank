@@ -1,48 +1,48 @@
-#include <iostream>
+ï»¿#include <iostream>
 #include "card.hpp"
 #include <cstdlib>
 
-
 void Visa(int level_card, int pass) {
-	switch (level_card) {
-	case 1:
-		std::cout << "Âû âûáðàëè Standart VISA card, ëèìèòû íà ñíÿòèå äåíåæíûõ ñðåäñòâ â ñóòêè: 6.000 USD" << std::endl;
-		Visa_Standart(pass);
-		break;
-	case 2:
-		std::cout << "Âû âûáðàëè Gold VISA card, ëèìèòû íà ñíÿòèå äåíåæíûõ ñðåäñòâ â ñóòêè: 12.000 USD " << std::endl;
-		Visa_Gold(pass);
-		break;
-	case 3:
-		std::cout << "Âû âûáðàëè Platinum VISA card, ëèìèòû íà ñíÿòèå äåíåæíûõ ñðåäñòâ â ñóòêè: Unlimited" << std::endl;
-		Visa_Platinum(pass);
-		break;
-	}
-}
-void Mir(int level_card, int pass) {
-	switch (level_card) {
-	case 1:
-		std::cout << "Âû âûáðàëè Standart Mir card, ëèìèòû íà ñíÿòèå äåíåæíûõ ñðåäñòâ â ñóòêè: 500.000 Rub" << std::endl;
-		break;
-	case 2:
-		std::cout << "Âû âûáðàëè Gold Mir card, ëèìèòû íà ñíÿòèå äåíåæíûõ ñðåäñòâ â ñóòêè: 1.000.000 Rub" << std::endl;
-		break;
-	case 3:
-		std::cout << "Âû âûáðàëè Platinum Mir card, ëèìèòû íà ñíÿòèå äåíåæíûõ ñðåäñòâ â ñóòêè: Íåîãðàíè÷åííî" << std::endl;
-		break;
-	}
+    switch (level_card) {
+    case 1:
+        std::cout << "Ð’Ñ‹ Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ Standart VISA card, Ð»Ð¸Ð¼Ð¸Ñ‚Ñ‹ Ð½Ð° ÑÐ½ÑÑ‚Ð¸Ðµ Ð´ÐµÐ½ÐµÐ¶Ð½Ñ‹Ñ… ÑÑ€ÐµÐ´ÑÑ‚Ð² Ð² ÑÑƒÑ‚ÐºÐ¸: 6.000 USD" << std::endl;
+        Visa_Standart(pass);
+        break;
+    case 2:
+        std::cout << "Ð’Ñ‹ Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ Gold VISA card, Ð»Ð¸Ð¼Ð¸Ñ‚Ñ‹ Ð½Ð° ÑÐ½ÑÑ‚Ð¸Ðµ Ð´ÐµÐ½ÐµÐ¶Ð½Ñ‹Ñ… ÑÑ€ÐµÐ´ÑÑ‚Ð² Ð² ÑÑƒÑ‚ÐºÐ¸: 12.000 USD" << std::endl;
+        Visa_Gold(pass);
+        break;
+    case 3:
+        std::cout << "Ð’Ñ‹ Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ Platinum VISA card, Ð»Ð¸Ð¼Ð¸Ñ‚Ñ‹ Ð½Ð° ÑÐ½ÑÑ‚Ð¸Ðµ Ð´ÐµÐ½ÐµÐ¶Ð½Ñ‹Ñ… ÑÑ€ÐµÐ´ÑÑ‚Ð² Ð² ÑÑƒÑ‚ÐºÐ¸: Unlimited" << std::endl;
+        Visa_Platinum(pass);
+        break;
+    }
 }
 
-void MasterCard(int level_card, int pass){
-	switch (level_card) {
-	case 1:
-		std::cout << "Âû âûáðàëè Standart MasterCard card, ëèìèòû íà ñíÿòèå äåíåæíûõ ñðåäñòâ â ñóòêè: 5.500 Euro" << std::endl;
-		break;
-	case 2:
-		std::cout << "Âû âûáðàëè Gold MasterCard card, ëèìèòû íà ñíÿòèå äåíåæíûõ ñðåäñòâ â ñóòêè: 11.000 Euro " << std::endl;
-		break;
-	case 3:
-		std::cout << "Âû âûáðàëè Platinum MasterCard card, ëèìèòû íà ñíÿòèå äåíåæíûõ ñðåäñòâ â ñóòêè: Unlimited" << std::endl;
-		break;
-	}
+void Mir(int level_card, int pass) {
+    switch (level_card) {
+    case 1:
+        std::cout << "Ð’Ñ‹ Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ Standart Mir card, Ð»Ð¸Ð¼Ð¸Ñ‚Ñ‹ Ð½Ð° ÑÐ½ÑÑ‚Ð¸Ðµ Ð´ÐµÐ½ÐµÐ¶Ð½Ñ‹Ñ… ÑÑ€ÐµÐ´ÑÑ‚Ð² Ð² ÑÑƒÑ‚ÐºÐ¸: 500.000 Rub" << std::endl;
+        break;
+    case 2:
+        std::cout << "Ð’Ñ‹ Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ Gold Mir card, Ð»Ð¸Ð¼Ð¸Ñ‚Ñ‹ Ð½Ð° ÑÐ½ÑÑ‚Ð¸Ðµ Ð´ÐµÐ½ÐµÐ¶Ð½Ñ‹Ñ… ÑÑ€ÐµÐ´ÑÑ‚Ð² Ð² ÑÑƒÑ‚ÐºÐ¸: 1.000.000 Rub" << std::endl;
+        break;
+    case 3:
+        std::cout << "Ð’Ñ‹ Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ Platinum Mir card, Ð»Ð¸Ð¼Ð¸Ñ‚Ñ‹ Ð½Ð° ÑÐ½ÑÑ‚Ð¸Ðµ Ð´ÐµÐ½ÐµÐ¶Ð½Ñ‹Ñ… ÑÑ€ÐµÐ´ÑÑ‚Ð² Ð² ÑÑƒÑ‚ÐºÐ¸: ÐÐµÐ¾Ð³Ñ€Ð°Ð½Ð¸Ñ‡ÐµÐ½Ð½Ð¾" << std::endl;
+        break;
+    }
+}
+
+void MasterCard(int level_card, int pass) {
+    switch (level_card) {
+    case 1:
+        std::cout << "Ð’Ñ‹ Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ Standart MasterCard card, Ð»Ð¸Ð¼Ð¸Ñ‚Ñ‹ Ð½Ð° ÑÐ½ÑÑ‚Ð¸Ðµ Ð´ÐµÐ½ÐµÐ¶Ð½Ñ‹Ñ… ÑÑ€ÐµÐ´ÑÑ‚Ð² Ð² ÑÑƒÑ‚ÐºÐ¸: 5.500 Euro" << std::endl;
+        break;
+    case 2:
+        std::cout << "Ð’Ñ‹ Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ Gold MasterCard card, Ð»Ð¸Ð¼Ð¸Ñ‚Ñ‹ Ð½Ð° ÑÐ½ÑÑ‚Ð¸Ðµ Ð´ÐµÐ½ÐµÐ¶Ð½Ñ‹Ñ… ÑÑ€ÐµÐ´ÑÑ‚Ð² Ð² ÑÑƒÑ‚ÐºÐ¸: 11.000 Euro" << std::endl;
+        break;
+    case 3:
+        std::cout << "Ð’Ñ‹ Ð²Ñ‹Ð±Ñ€Ð°Ð»Ð¸ Platinum MasterCard card, Ð»Ð¸Ð¼Ð¸Ñ‚Ñ‹ Ð½Ð° ÑÐ½ÑÑ‚Ð¸Ðµ Ð´ÐµÐ½ÐµÐ¶Ð½Ñ‹Ñ… ÑÑ€ÐµÐ´ÑÑ‚Ð² Ð² ÑÑƒÑ‚ÐºÐ¸: Unlimited" << std::endl;
+        break;
+    }
 }

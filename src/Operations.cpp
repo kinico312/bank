@@ -1,4 +1,4 @@
-#include <iostream>
+п»ї#include <iostream>
 #include <iomanip>
 #include "card.hpp"
 #include <string>
@@ -13,16 +13,28 @@ struct Transaction {
 
 std::vector<Transaction> transaction_history;
 
-
 void add_to_history(const std::string& operation, const std::string& details) {
     transaction_history.push_back({ operation, details });
 }
 
-
+void printTransactionSuccess(double amount, double balance, std::string currency) {
+    std::cout << "====================================" << std::endl;
+    std::cout << "РџРѕРїРѕР»РЅРµРЅРёРµ СѓСЃРїРµС€РЅРѕ" << std::endl;
+    std::cout << "====================================" << std::endl;
+    std::cout << "Р—Р°С‡РёСЃР»РµРЅРѕ: " << std::fixed << std::setprecision(2) << amount <<" "<< currency << std::endl;
+    std::cout << "Р‘Р°Р»Р°РЅСЃ СЃС‡РµС‚Р°: " << std::fixed << std::setprecision(2) << balance <<" "<< currency << std::endl;
+}
+void printWithdrawalSuccess(double amount, double balance, std::string currency) {
+    std::cout << "====================================" << std::endl;
+    std::cout << "РЎРЅСЏС‚РёРµ СѓСЃРїРµС€РЅРѕ" << std::endl;
+    std::cout << "====================================" << std::endl;
+    std::cout << "РЎРЅСЏС‚Рѕ: " << std::fixed << std::setprecision(2) << amount << " " << currency << std::endl;
+    std::cout << "РћСЃС‚Р°С‚РѕРє РЅР° СЃС‡РµС‚Рµ: " << std::fixed << std::setprecision(2)<< balance << " " << currency << std::endl;
+}
 void show_history() {
-    std::cout << "История операций:" << std::endl;
+    std::cout << "РСЃС‚РѕСЂРёСЏ РѕРїРµСЂР°С†РёР№:" << std::endl;
     if (transaction_history.empty()) {
-        std::cout << "История операций пуста" << std::endl;
+        std::cout << "РСЃС‚РѕСЂРёСЏ РѕРїРµСЂР°С†РёР№ РїСѓСЃС‚Р°" << std::endl;
         return;
     }
     for (const auto& transaction : transaction_history) {
@@ -35,23 +47,23 @@ bool card::deposit() {
     double amount;
 
     std::cout << "====================================" << std::endl;
-    std::cout << "|         ПОПОЛНЕНИЕ СЧЕТА        |" << std::endl;
+    std::cout << "|         РџРѕРїРѕР»РЅРµРЅРёРµ СЃС‡РµС‚Р°        |" << std::endl;
     std::cout << "====================================" << std::endl;
-    std::cout << "Выберите валюту пополнения:" << std::endl;
+    std::cout << "Р’С‹Р±РµСЂРёС‚Рµ РІР°Р»СЋС‚Сѓ РїРѕРїРѕР»РЅРµРЅРёСЏ:" << std::endl;
     std::cout << "+-------------------------------+" << std::endl;
-    std::cout << "| 1: RUB - Российский рубль     |" << std::endl;
-    std::cout << "| 2: USD - Доллар США           |" << std::endl;
-    std::cout << "| 3: EUR - Евро                 |" << std::endl;
+    std::cout << "| 1: RUB - Р РѕСЃСЃРёР№СЃРєРёР№ СЂСѓР±Р»СЊ     |" << std::endl;
+    std::cout << "| 2: USD - Р”РѕР»Р»Р°СЂ РЎРЁРђ           |" << std::endl;
+    std::cout << "| 3: EUR - Р•РІСЂРѕ                 |" << std::endl;
     std::cout << "+-------------------------------+" << std::endl;
-    std::cout << "> Ваш выбор: ";
+    std::cout << "> Р’Р°С€ РІС‹Р±РѕСЂ: ";
     std::cin >> currency_choice;
 
-    std::cout << "> Введите сумму пополнения: ";
+    std::cout << "> Р’РІРµРґРёС‚Рµ СЃСѓРјРјСѓ РїРѕРїРѕР»РЅРµРЅРёСЏ: ";
     std::cin >> amount;
 
     if (amount <= 0) {
         std::cout << "************************************" << std::endl;
-        std::cout << "ОШИБКА: Сумма должна быть положительной" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РЎСѓРјРјР° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅРѕР№" << std::endl;
         std::cout << "************************************" << std::endl;
         return false;
     }
@@ -59,37 +71,22 @@ bool card::deposit() {
     switch (currency_choice) {
     case 1:
         balance_RUB += amount;
-        std::cout << "====================================" << std::endl;
-        std::cout << "УСПЕШНОЕ ПОПОЛНЕНИЕ" << std::endl;
-        std::cout << "====================================" << std::endl;
-        std::cout << "Пополнено: " << std::fixed << std::setprecision(2) << amount << " RUB" << std::endl;
-        std::cout << "Новый баланс: " << std::fixed << std::setprecision(2) << balance_RUB << " RUB" << std::endl;
-        std::cout << "====================================" << std::endl;
-        add_to_history("Пополнение", "RUB: +" + std::to_string(amount));
+        printTransactionSuccess(amount, balance_RUB, "rub");
+        add_to_history("РџРѕРїРѕР»РЅРµРЅРёРµ", "RUB: +" + std::to_string(amount));
         break;
     case 2:
         balance_USD += amount;
-        std::cout << "====================================" << std::endl;
-        std::cout << "УСПЕШНОЕ ПОПОЛНЕНИЕ" << std::endl;
-        std::cout << "====================================" << std::endl;
-        std::cout << "Пополнено: " << std::fixed << std::setprecision(2) << amount << " USD" << std::endl;
-        std::cout << "Новый баланс: " << std::fixed << std::setprecision(2) << balance_USD << " USD" << std::endl;
-        std::cout << "====================================" << std::endl;
-        add_to_history("Пополнение", "USD: +" + std::to_string(amount));
+        printTransactionSuccess(amount, balance_USD, "USD");
+        add_to_history("РџРѕРїРѕР»РЅРµРЅРёРµ", "USD: +" + std::to_string(amount));
         break;
     case 3:
         balance_EURO += amount;
-        std::cout << "====================================" << std::endl;
-        std::cout << "УСПЕШНОЕ ПОПОЛНЕНИЕ" << std::endl;
-        std::cout << "====================================" << std::endl;
-        std::cout << "Пополнено: " << std::fixed << std::setprecision(2) << amount << " EUR" << std::endl;
-        std::cout << "Новый баланс: " << std::fixed << std::setprecision(2) << balance_EURO << " EUR" << std::endl;
-        std::cout << "====================================" << std::endl;
-        add_to_history("Пополнение", "EUR: +" + std::to_string(amount));
+        printTransactionSuccess(amount, balance_EURO, "EURO");
+        add_to_history("РџРѕРїРѕР»РЅРµРЅРёРµ", "EUR: +" + std::to_string(amount));
         break;
     default:
         std::cout << "************************************" << std::endl;
-        std::cout << "ОШИБКА: Неверный выбор валюты" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РќРµРІРµСЂРЅС‹Р№ РІС‹Р±РѕСЂ РІР°Р»СЋС‚С‹" << std::endl;
         std::cout << "************************************" << std::endl;
         return false;
     }
@@ -102,23 +99,23 @@ bool card::withdraw() {
     double amount;
 
     std::cout << "====================================" << std::endl;
-    std::cout << "|          СНЯТИЕ СРЕДСТВ         |" << std::endl;
+    std::cout << "|          РЎРЅСЏС‚РёРµ СЃСЂРµРґСЃС‚РІ         |" << std::endl;
     std::cout << "====================================" << std::endl;
-    std::cout << "Выберите валюту снятия:" << std::endl;
+    std::cout << "Р’С‹Р±РµСЂРёС‚Рµ РІР°Р»СЋС‚Сѓ СЃРЅСЏС‚РёСЏ:" << std::endl;
     std::cout << "+-------------------------------+" << std::endl;
-    std::cout << "| 1: RUB - Российский рубль     |" << std::endl;
-    std::cout << "| 2: USD - Доллар США           |" << std::endl;
-    std::cout << "| 3: EUR - Евро                 |" << std::endl;
+    std::cout << "| 1: RUB - Р РѕСЃСЃРёР№СЃРєРёР№ СЂСѓР±Р»СЊ     |" << std::endl;
+    std::cout << "| 2: USD - Р”РѕР»Р»Р°СЂ РЎРЁРђ           |" << std::endl;
+    std::cout << "| 3: EUR - Р•РІСЂРѕ                 |" << std::endl;
     std::cout << "+-------------------------------+" << std::endl;
-    std::cout << "> Ваш выбор: ";
+    std::cout << "> Р’Р°С€ РІС‹Р±РѕСЂ: ";
     std::cin >> currency_choice;
 
-    std::cout << "> Введите сумму снятия: ";
+    std::cout << "> Р’РІРµРґРёС‚Рµ СЃСѓРјРјСѓ СЃРЅСЏС‚РёСЏ: ";
     std::cin >> amount;
 
     if (amount <= 0) {
         std::cout << "************************************" << std::endl;
-        std::cout << "ОШИБКА: Сумма должна быть положительной" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РЎСѓРјРјР° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅРѕР№" << std::endl;
         std::cout << "************************************" << std::endl;
         return false;
     }
@@ -132,7 +129,7 @@ bool card::withdraw() {
 
     if (insufficient_funds) {
         std::cout << "************************************" << std::endl;
-        std::cout << "ОШИБКА: Недостаточно средств" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РќРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ СЃСЂРµРґСЃС‚РІ" << std::endl;
         std::cout << "************************************" << std::endl;
         return false;
     }
@@ -140,37 +137,22 @@ bool card::withdraw() {
     switch (currency_choice) {
     case 1:
         balance_RUB -= amount;
-        std::cout << "====================================" << std::endl;
-        std::cout << "УСПЕШНОЕ СНЯТИЕ" << std::endl;
-        std::cout << "====================================" << std::endl;
-        std::cout << "Снято: " << std::fixed << std::setprecision(2) << amount << " RUB" << std::endl;
-        std::cout << "Остаток на счете: " << std::fixed << std::setprecision(2) << balance_RUB << " RUB" << std::endl;
-        std::cout << "====================================" << std::endl;
-        add_to_history("Снятие", "RUB: -" + std::to_string(amount));
+        printWithdrawalSuccess(amount, balance_RUB, "RUB");
+        add_to_history("РЎРЅСЏС‚РёРµ", "RUB: -" + std::to_string(amount));
         break;
     case 2:
         balance_USD -= amount;
-        std::cout << "====================================" << std::endl;
-        std::cout << "УСПЕШНОЕ СНЯТИЕ" << std::endl;
-        std::cout << "====================================" << std::endl;
-        std::cout << "Снято: " << std::fixed << std::setprecision(2) << amount << " USD" << std::endl;
-        std::cout << "Остаток на счете: " << std::fixed << std::setprecision(2) << balance_USD << " USD" << std::endl;
-        std::cout << "====================================" << std::endl;
-        add_to_history("Снятие", "USD: -" + std::to_string(amount));
+        printWithdrawalSuccess(amount, balance_USD, "USD");
+        add_to_history("РЎРЅСЏС‚РёРµ", "USD: -" + std::to_string(amount));
         break;
     case 3:
         balance_EURO -= amount;
-        std::cout << "====================================" << std::endl;
-        std::cout << "УСПЕШНОЕ СНЯТИЕ" << std::endl;
-        std::cout << "====================================" << std::endl;
-        std::cout << "Снято: " << std::fixed << std::setprecision(2) << amount << " EUR" << std::endl;
-        std::cout << "Остаток на счете: " << std::fixed << std::setprecision(2) << balance_EURO << " EUR" << std::endl;
-        std::cout << "====================================" << std::endl;
-        add_to_history("Снятие", "EUR: -" + std::to_string(amount));
+        printWithdrawalSuccess(amount, balance_EURO, "EURO");
+        add_to_history("РЎРЅСЏС‚РёРµ", "EUR: -" + std::to_string(amount));
         break;
     default:
         std::cout << "************************************" << std::endl;
-        std::cout << "ОШИБКА: Неверный выбор валюты" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РќРµРІРµСЂРЅС‹Р№ РІС‹Р±РѕСЂ РІР°Р»СЋС‚С‹" << std::endl;
         std::cout << "************************************" << std::endl;
         return false;
     }
@@ -180,30 +162,28 @@ bool card::withdraw() {
 
 void card::displayInfo() {
     std::cout << "================================================" << std::endl;
-    std::cout << "|              ИНФОРМАЦИЯ О КАРТЕ            |" << std::endl;
+    std::cout << "|              РРЅС„РѕСЂРјР°С†РёСЏ Рѕ РєР°СЂС‚Рµ            |" << std::endl;
     std::cout << "================================================" << std::endl;
-    std::cout << "| Владелец:  " << std::setw(31) << std::left << name << "|" << std::endl;
-    std::cout << "| Номер:     " << std::setw(31) << std::left << number << "|" << std::endl;
+    std::cout << "| Р’Р»Р°РґРµР»РµС†:  " << std::setw(31) << std::left << name << "|" << std::endl;
+    std::cout << "| РќРѕРјРµСЂ:     " << std::setw(31) << std::left << number << "|" << std::endl;
     std::cout << "|----------------------------------------------|" << std::endl;
-    std::cout << "| БАЛАНСЫ:                                   |" << std::endl;
+    std::cout << "| Р‘Р°Р»Р°РЅСЃС‹:                                   |" << std::endl;
     std::cout << "| RUB:       " << std::setw(31) << std::left << (std::to_string(balance_RUB) + " RUB") << "|" << std::endl;
     std::cout << "| USD:       " << std::setw(31) << std::left << (std::to_string(balance_USD) + " USD") << "|" << std::endl;
     std::cout << "| EUR:       " << std::setw(31) << std::left << (std::to_string(balance_EURO) + " EUR") << "|" << std::endl;
     std::cout << "|----------------------------------------------|" << std::endl;
-    std::cout << "| Лимит:     " << std::setw(31) << std::left << (std::to_string(limit)) << "|" << std::endl;
-    std::cout << "| Процент:   " << std::setw(31) << std::left << (std::to_string(percent) + "%") << "|" << std::endl;
+    std::cout << "| РџСЂРѕС†РµРЅС‚:   " << std::setw(31) << std::left << (std::to_string((percent - 1) * 100) + "%") << "|" << std::endl;
     std::cout << "================================================" << std::endl;
 }
-    
-std::map<std::string, double> exchange_rates = {
-    {"RUB_USD", 0.013},   
-    {"RUB_EUR", 0.011},   
-    {"USD_RUB", 82.0},  
-    {"USD_EUR", 0.92},    
-    {"EUR_RUB", 93.0}, 
-    {"EUR_USD", 1.09}    
-};
 
+std::map<std::string, double> exchange_rates = {
+    {"RUB_USD", 0.013},
+    {"RUB_EUR", 0.011},
+    {"USD_RUB", 82.0},
+    {"USD_EUR", 0.92},
+    {"EUR_RUB", 93.0},
+    {"EUR_USD", 1.09}
+};
 
 double convert_currency(double amount, const std::string& from, const std::string& to) {
     if (from == to) return amount;
@@ -213,42 +193,40 @@ double convert_currency(double amount, const std::string& from, const std::strin
         return amount * exchange_rates[key];
     }
 
-    return amount; 
+    return amount;
 }
 
 void convert_currency() {
     double amount;
     int from_choice, to_choice;
 
-    std::cout << "Конвертация валют:" << std::endl;
-    std::cout << "Из валюты:" << std::endl;
+    std::cout << "РљРѕРЅРІРµСЂС‚Р°С†РёСЏ РІР°Р»СЋС‚:" << std::endl;
+    std::cout << "РР· РІР°Р»СЋС‚С‹:" << std::endl;
     std::cout << "1: RUB" << std::endl;
     std::cout << "2: USD" << std::endl;
     std::cout << "3: EUR" << std::endl;
-    std::cout << "Ваш выбор: ";
+    std::cout << "Р’Р°С€ РІС‹Р±РѕСЂ: ";
     std::cin >> from_choice;
 
-    std::cout << "В валюту:" << std::endl;
+    std::cout << "Р’ РІР°Р»СЋС‚Сѓ:" << std::endl;
     std::cout << "1: RUB" << std::endl;
     std::cout << "2: USD" << std::endl;
     std::cout << "3: EUR" << std::endl;
-    std::cout << "Ваш выбор: ";
+    std::cout << "Р’Р°С€ РІС‹Р±РѕСЂ: ";
     std::cin >> to_choice;
 
-    std::cout << "Введите сумму для конвертации: ";
+    std::cout << "Р’РІРµРґРёС‚Рµ СЃСѓРјРјСѓ РґР»СЏ РєРѕРЅРІРµСЂС‚Р°С†РёРё: ";
     std::cin >> amount;
 
     if (amount <= 0) {
-        std::cout << "Ошибка: сумма должна быть положительной" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РЎСѓРјРјР° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅРѕР№" << std::endl;
         return;
     }
-
 
     if (from_choice == to_choice) {
-        std::cout << "Ошибка: нельзя конвертировать в ту же валюту" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РљРѕРЅРІРµСЂС‚Р°С†РёСЏ РІ С‚Сѓ Р¶Рµ РІР°Р»СЋС‚Сѓ" << std::endl;
         return;
     }
-
 
     std::string from_currency, to_currency;
     switch (from_choice) {
@@ -256,7 +234,7 @@ void convert_currency() {
     case 2: from_currency = "USD"; break;
     case 3: from_currency = "EUR"; break;
     default:
-        std::cout << "Ошибка: неверный выбор валюты" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РќРµРІРµСЂРЅС‹Р№ РІС‹Р±РѕСЂ РІР°Р»СЋС‚С‹" << std::endl;
         return;
     }
 
@@ -265,10 +243,9 @@ void convert_currency() {
     case 2: to_currency = "USD"; break;
     case 3: to_currency = "EUR"; break;
     default:
-        std::cout << "Ошибка: неверный выбор валюты" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РќРµРІРµСЂРЅС‹Р№ РІС‹Р±РѕСЂ РІР°Р»СЋС‚С‹" << std::endl;
         return;
     }
-
 
     bool insufficient_funds = false;
     switch (from_choice) {
@@ -278,10 +255,9 @@ void convert_currency() {
     }
 
     if (insufficient_funds) {
-        std::cout << "Ошибка: недостаточно средств для конвертации" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РќРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ СЃСЂРµРґСЃС‚РІ РґР»СЏ РєРѕРЅРІРµСЂС‚Р°С†РёРё" << std::endl;
         return;
     }
-
 
     double converted_amount = convert_currency(amount, from_currency, to_currency);
 
@@ -297,11 +273,10 @@ void convert_currency() {
     case 3: my_card.balance_EURO += converted_amount; break;
     }
 
-    std::cout << "Успешная конвертация!" << std::endl;
-    std::cout << "Снято: " << amount << " " << from_currency << std::endl;
-    std::cout << "Пополнено: " << converted_amount << " " << to_currency << std::endl;
+    std::cout << "РљРѕРЅРІРµСЂС‚Р°С†РёСЏ СѓСЃРїРµС€РЅР°!" << std::endl;
+    std::cout << "РЎСѓРјРјР°: " << amount << " " << from_currency << std::endl;
+    std::cout << "РџРѕР»СѓС‡РµРЅРѕ: " << converted_amount << " " << to_currency << std::endl;
 }
-
 
 const int ENCRYPTION_KEY = 0xAB;
 
@@ -317,37 +292,37 @@ bool verify_pin(int input_pin) {
 void change_pin() {
     int current_pin, new_pin, confirm_pin;
 
-    std::cout << "Смена PIN-кода" << std::endl;
-    std::cout << "Введите текущий PIN-код: ";
+    std::cout << "РЎРјРµРЅР° PIN-РєРѕРґР°" << std::endl;
+    std::cout << "Р’РІРµРґРёС‚Рµ С‚РµРєСѓС‰РёР№ PIN-РєРѕРґ: ";
     std::cin >> current_pin;
 
     if (!verify_pin(current_pin)) {
-        std::cout << "Ошибка: неверный текущий PIN-код" << std::endl;
+        std::cout << "РћС€РёР±РєР°: РќРµРІРµСЂРЅС‹Р№ С‚РµРєСѓС‰РёР№ PIN-РєРѕРґ" << std::endl;
         return;
     }
 
-    std::cout << "Введите новый PIN-код: ";
+    std::cout << "Р’РІРµРґРёС‚Рµ РЅРѕРІС‹Р№ PIN-РєРѕРґ: ";
     std::cin >> new_pin;
 
     if (new_pin < 1000 || new_pin > 9999) {
-        std::cout << "Ошибка: PIN-код должен быть 4-значным числом" << std::endl;
+        std::cout << "РћС€РёР±РєР°: PIN-РєРѕРґ РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ 4-Р·РЅР°С‡РЅС‹Рј С‡РёСЃР»РѕРј" << std::endl;
         return;
     }
 
-    std::cout << "Подтвердите новый PIN-код: ";
+    std::cout << "РџРѕРґС‚РІРµСЂРґРёС‚Рµ РЅРѕРІС‹Р№ PIN-РєРѕРґ: ";
     std::cin >> confirm_pin;
 
     if (new_pin != confirm_pin) {
-        std::cout << "Ошибка: PIN-коды не совпадают" << std::endl;
+        std::cout << "РћС€РёР±РєР°: PIN-РєРѕРґС‹ РЅРµ СЃРѕРІРїР°РґР°СЋС‚" << std::endl;
         return;
     }
 
     my_card.password = encrypt_pin(new_pin);
-    std::cout << "PIN-код успешно изменен!" << std::endl;
+    std::cout << "PIN-РєРѕРґ СѓСЃРїРµС€РЅРѕ РёР·РјРµРЅРµРЅ!" << std::endl;
 }
 
 void skip() {
-    std::cout << "Прошел 1 день" << std::endl;
+    std::cout << "РџСЂРѕРїСѓСЃРє 1 РґРЅСЏ" << std::endl;
     my_card.balance_RUB *= my_card.percent;
     my_card.balance_USD *= my_card.percent;
     my_card.balance_EURO *= my_card.percent;

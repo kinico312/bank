@@ -1,4 +1,4 @@
-#include <iostream>
+ï»¿#include <iostream>
 #include "card.hpp"
 #include <string>
 
@@ -8,19 +8,19 @@ void verification() {
 
     while (attempts < MAX_ATTEMPTS) {
         int input_pin;
-        std::cout << "Ââåäèòå âàø PIN-êîä: ";
+        std::cout << "Ð’Ð²ÐµÐ´Ð¸Ñ‚Ðµ Ð²Ð°Ñˆ PIN-ÐºÐ¾Ð´: ";
         std::cin >> input_pin;
 
         if (verify_pin(input_pin)) {
-            std::cout << "Âû ïðîøëè ïðîâåðêó" << std::endl;
+            std::cout << "Ð’Ñ‹ Ð¿Ñ€Ð¾ÑˆÐ»Ð¸ Ð¿Ñ€Ð¾Ð²ÐµÑ€ÐºÑƒ" << std::endl;
             return;
         }
         else {
             attempts++;
-            std::cout << "Íåâåðíûé PIN-êîä. Îñòàëîñü ïîïûòîê: " << (MAX_ATTEMPTS - attempts) << std::endl;
+            std::cout << "ÐÐµÐ²ÐµÑ€Ð½Ñ‹Ð¹ PIN-ÐºÐ¾Ð´. ÐžÑÑ‚Ð°Ð»Ð¾ÑÑŒ Ð¿Ð¾Ð¿Ñ‹Ñ‚Ð¾Ðº: " << (MAX_ATTEMPTS - attempts) << std::endl;
         }
     }
 
-    std::cout << "Ïðåâûøåíî êîëè÷åñòâî ïîïûòîê. Äîñòóï çàïðåùåí." << std::endl;
+    std::cout << "ÐŸÑ€ÐµÐ²Ñ‹ÑˆÐµÐ½Ð¾ ÐºÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ð¿Ð¾Ð¿Ñ‹Ñ‚Ð¾Ðº. Ð”Ð¾ÑÑ‚ÑƒÐ¿ Ð·Ð°Ð¿Ñ€ÐµÑ‰ÐµÐ½." << std::endl;
     exit(0);
 }

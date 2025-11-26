@@ -4,11 +4,11 @@
 
 card my_card;
 int main()
-{   
+{
+        
     card_reg();
     verification();
     while (true) {
-        options(); 
+        options();
     }
 }
-
